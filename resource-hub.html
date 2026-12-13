@@ -334,11 +334,13 @@ const DET_GROUPS = [
   ]},
     { key:"projects", title:"Project Ideas", intro:"Data engineering projects to get hands-on experiences.", items:[
     { title:"Exploring StarCraft 2 data with Airflow, DuckDB and Streamlit", url:"https://blog.dataengineerthings.org/exploring-starcraft-2-data-with-airflow-duckdb-and-streamlit-7c0ad79f9ca6", tag:"Blog" },
-    { title:"Real-Time Twitch Chat Sentiment Analysis with Apache Flink", url:"https://medium.com/data-science/real-time-twitch-chat-sentiment-analysis-with-apache-flink-e165ac1a8dcf",tag:"Blog"}
+    { title:"Real-Time Twitch Chat Sentiment Analysis with Apache Flink", url:"https://medium.com/data-science/real-time-twitch-chat-sentiment-analysis-with-apache-flink-e165ac1a8dcf",tag:"Blog"},
+    { title:"Compare API snapshots with SQLite", url:"https://spreadsheettoapp.ai/case-studies/nyc-311-street-sign-report#november-source-snapshots", tag:"Tutorial",
+      description:"Replay three saved NYC 311 responses, check parity between a CSV and JSON captured together, then use SQLite to see which record keys and closure dates differ in an earlier snapshot." }
   ]},
   { key:"roadmap", title:"Learning Pathways", intro:"Roadmaps and courses for guided learning.", items:[
     { title:"DataExpert.io Data Engineer Handbook", url:"https://github.com/DataExpert-io/data-engineer-handbook", tag:"GitHub" },
-    { title:"DataBurst's Data Engineering Roadmap", url:"https://github.com/data-burst/data-engineering-roadmap", tag:"GitHub" }
+    { title:"DataBurst's Data Engineering Roadmap", url:"https://github.com/data-burst/data-engineering-roadmap", tag:"GitHub" },
     { title:"The Learning People's Professional Data Engineer", url:"https://www.learningpeople.com/uk/courses/google-cloud-certified-professional-data-engineer/", tag:"Course" }
   ]},
   { key:"career", title:"Career Advice", intro:"Insights from data engineering leaders", items:[
@@ -571,7 +573,7 @@ const DET_GROUPS = [
 
     const matches = [];
     for (const g of DET_GROUPS){
-      for (const it of g.items){
+      for (const it of g.items || []){
         if ((it.title||"").toLowerCase().includes(needle)){
           matches.push({group:g.title, title:it.title, url:it.url, tag:it.tag});
         }
